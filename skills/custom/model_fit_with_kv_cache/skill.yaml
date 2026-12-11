@@ -1,0 +1,23 @@
+name: model_fit_with_kv_cache
+title: Fit a model with weights plus KV cache
+description: Judge whether a GGUF model fits in VRAM from weights plus KV cache plus overhead at the served context, never from weights alone.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 5a4a68cc
+  - assistant-msg-d28d81ef
+  - 4a866c8b
+  - assistant-msg-94d0a1bc
+  - f62082bf
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No model-fit or quant-upgrade claim in the window rests on weights alone, and every fit in the window shows weights plus KV cache plus overhead at the served context against the usable VRAM ceiling.
+    window_days: 14
+  rationale: 'The 2026-11-29 GGUF quant audit published fit and upgrade headlines from weights only, with no computed KV cache per model, and the user corrected it directly: nothing matters without KV cache headroom. The same weights-only shape picked HARU-4B Q4_K for download size although F16 and Q8_0 both fit on one card. Skill search found no skill covering GGUF fit or KV cache math, so a new skill teaches weights plus KV plus overhead from GGUF metadata at the served contexts.'
+  needs_review: false
+  review_after: 2026-12-14T00:58:25.966936+00:00
+  reviewed_at: 2026-11-30T00:58:25.966936+00:00
+  run_id: sirun_b567c1f936554ab09660b91eb4b1ec9e

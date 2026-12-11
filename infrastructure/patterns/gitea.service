@@ -1,0 +1,20 @@
+[Unit]
+Description=Gitea (Metaforge Lab) - self-hosted git
+After=network.target
+
+[Service]
+Type=simple
+User=git
+Group=git
+WorkingDirectory=/home/hatch/workspace/gitea
+Environment=GITEA_WORK_DIR=/home/hatch/workspace/gitea
+Environment=GITEA_CUSTOM=/home/hatch/workspace/gitea/custom
+Environment=HOME=/home/hatch/workspace/gitea
+Environment=GIT_EXEC_PATH=/home/hatch/workspace/gitea/git-exec
+Environment=PATH=/home/hatch/workspace/gitea/git-exec:/usr/bin:/bin
+ExecStart=/home/hatch/workspace/gitea/bin/gitea -c /home/hatch/workspace/gitea/custom/conf/app.ini web
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

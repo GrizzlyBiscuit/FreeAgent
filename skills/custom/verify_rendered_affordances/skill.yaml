@@ -1,0 +1,21 @@
+name: verify_rendered_affordances
+title: Verify every promised control in the rendered page
+description: Verify every control a page promises actually renders and works in the rendered page before calling a flow a pass.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:259c07b8
+  - message:916ac06c
+  - assistant-msg-d9087af4
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no page or flow reported as passing an audit or exercise has a promised control that is absent, hidden, disabled, or unclickable in the rendered page, and every audit in the window names the rendered check for each promised control.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-27 the Metaforge onboarding copy promised a skip while no Skip button rendered, and the user reported it at 2026-11-28T00:15Z (message:259c07b8). The v7 exercise scored 70 of 74 and was not a clean pass, yet the missing button slipped past (assistant-msg-d9087af4). Earlier the same day a validator checked keywords only and a test that used the exact phrasing proved only that case (message:916ac06c). Skill search found no general skill covering rendered controls: bench_harness_validation covers bench harness pilots and graders, verify_directive_mechanics covers directive links, and the breadboard skill covers diagram renders only.'
+  review_after: 2026-12-12T00:18:15.918482+00:00
+  reviewed_at: 2026-11-28T00:18:15.918482+00:00
+  run_id: sirun_187f711c0ee64a0a8410cac654cc92ae

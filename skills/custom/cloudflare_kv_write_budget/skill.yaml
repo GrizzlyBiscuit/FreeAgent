@@ -1,0 +1,23 @@
+# Note on names: "Morty" (mentioned in the rationale below) is a placeholder name
+# from the original kit, an interchangeable variable, not a requirement. Swap in
+# whatever agent name, persona, or model you use.
+name: cloudflare_kv_write_budget
+title: Budget Cloudflare KV writes for polling loops
+description: Keep a Cloudflare Workers KV polling loop inside the free daily write budget by splitting fast reads from slow writes, and never count a rate limit or counter with a KV read-modify-write under concurrent load.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-71b8b6eb
+  - sirun_20c0397d4faf45cb8116d78e680b4add
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No KV-backed polling loop built or changed in the window exhausts the daily KV write budget, and no KV-backed counter or rate limiter built or changed in the window uses a read-modify-write under concurrent load without an atomic mechanism, and every new or changed loop in the window shows a writes-per-day calculation against the 1000 free writes per day limit with fast polling done as read-only GET and state writes on a slow cadence.
+    window_days: 14
+  needs_review: false
+  rationale: 'The published cloudflare_kv_write_budget skill (rev 85d2a88596318f73804f0ca9a505d615596b1d9957b7c9ec7cc151ab98a3a79b, review_after 2026-11-29) covers write budget only. New evidence from 2026-11-23 (assistant-msg-71b8b6eb, MEMORY.md AgentPushHub loop) proves a different KV failure: a KV read-modify-write rate limiter counted only 6 of a 70-publish burst, and the fix was an in-Durable-Object atomic counter. The same read-modify-write pattern still guards the Grimoire chat limiter and is unproven under load there, flagged but not fixed. Skill search confirms no other skill covers KV atomicity; only cloudflare_kv_write_budget matches, and reading it confirms it says nothing about lost updates under concurrent load. This update merges the atomicity rule into that managed skill instead of creating a duplicate. Other candidates were checked and rejected: Hookshot and model-inventory stale claims are already codified in AGENTS.md docs-first and verify_directive_mechanics; the xe phone-console saga is now recorded in TOOLS.md and MEMORY.md as a channel-specific rule with the PC terminal as the working path; the /tmp prune loss was a single instance already fixed by moving the harness to a prune-safe path; the Gmail disconnect versus the still-listed meter-grant-watch cron is unproven as a dangling job in the packet; FPV scope drift and Morty truncation have no distinct measurable mechanism beyond rules already on record; the deterministic handoff-suppression counts and the 120 bare tool failures in chunk 3 carry no error detail or mechanism.'
+  review_after: 2026-12-09T00:17:05.934024+00:00
+  reviewed_at: 2026-11-25T00:17:05.934024+00:00
+  run_id: sirun_bc1810dfb164472aa17d98e41552189e

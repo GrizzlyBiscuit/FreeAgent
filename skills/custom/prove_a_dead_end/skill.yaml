@@ -1,0 +1,30 @@
+name: prove_a_dead_end
+title: Prove a dead end before you report it
+description: Check version currency, try every engine, and name the mechanism before reporting that a model, engine, or service cannot do something.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-ac7c5e14
+  - ac59924b
+  - assistant-msg-cb1e6ae7
+  - ee91482e
+  - 38bcc9ca
+  - assistant-msg-96d5090c
+  - assistant-msg-23bbed99
+  - assistant-msg-b148de1e
+  - assistant-msg-8f1f17f3
+  - assistant-msg-e63a1bf9
+  - ac57c2e4
+  - assistant-msg-2c114c31
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No limitation or dead-end claim in the window is overturned by same-day evidence, and every dead-end claim in the window names its version date, every engine tried, and the mechanism, or is labeled UNPROVEN.
+    window_days: 14
+  rationale: 'On 2026-11-29 five limitation claims were overturned the same day they were made: DeepSeek on Arc, ZONOS3-Mini, the Kokoro schedule diagnosis, a duplicate Qwen3.6 wasting about 22 GiB, and an Access write claim. Each failed on version currency, an untried engine, or an unread mechanism, despite the standing failure-claims rule in AGENTS.md. verify_directive_mechanics covers directives to another agent, not the agent''s own claims to the user, so a distinct skill listed in every conversation puts the version, engine, and mechanism checks at the moment a dead end is claimed.'
+  needs_review: false
+  review_after: 2026-12-14T00:58:25.966936+00:00
+  reviewed_at: 2026-11-30T00:58:25.966936+00:00
+  run_id: sirun_b567c1f936554ab09660b91eb4b1ec9e

@@ -1,0 +1,12 @@
+# TOOLS.md - Local Notes
+
+Short, durable notes that make external tools work reliably in this
+particular setup: device nicknames, host aliases, preferred voices, and
+environment-specific quirks. Skills describe how tools work in general; this
+file holds only what is unique here. Leave it empty until there is something
+worth recording.
+
+- Box idle/screensaver: NO hypridle on the user's PC — the Omarchy Quickshell shell owns idle via `~/.config/omarchy/shell.json` ("idle": {"lock": secs, "screensaver": secs}). Was lock 300 / screensaver 150; both set to 1800 on 2026-11-10, then the LOCK WAS REMOVED the same day (Directive 138) after it locked mid-game (controller input doesn't reset the shell's idle timer): "lock": 0 is this shell's disabled form (Service.qml: lockEnabled = lockTimeoutSeconds > 0; removing the key falls back to the 300 default — do NOT remove the key). Current state: lock 0 (off), screensaver 1800. Backups: shell.json.bak, shell.json.bak.138; apply with `omarchy restart shell`; verify with `omarchy-shell idle status`. No dpms stage exists in that config.
+- Hermuse console terminal (Nov 24 2026): a multi-line paste is joined into ONE line before it runs — a 4-command block collapsed and tee choked on a later command's flag as a filename. Send commands one line at a time; write multi-line files with a single-line printf (e.g. printf 'line1\nline2\n' | sudo tee file).
+- Hermuse phone console WRITES FAIL SILENTLY (Nov 24 2026, ~5h proven): every method of writing to a root file failed with no error and no effect — echo | sudo tee, echo | sudo tee -a, sudo sh -c with > and >> — while reads (sudo cat, grep, ls) worked fine. The same plain printf worked first try on the PC terminal. Rule: /etc writes (and probably any sudo write) go on the PC terminal, never the phone console. Do not burn rounds re-trying write methods there.
+- the user's Omarchy/Hyprland bindings are NOT stock: close window = **Super + Shift + Ctrl + W** (`hl.dsp.window.close()`; no `killactive` binding exists). Stock Omarchy docs say Super + W — on his machine Super + W instead runs `omarchy-shell grace-window hide` (a plugin hide action; at the screen it reads as the window vanishing from the current desktop). Confirmed by the user at his screen 2026-11-03, corroborated by the home agent's read of ~/.config/hypr/bindings.lua the same evening. For any keybinding question on his box, his loaded bindings (Super + K list / the bindings.lua file) are the source — never the Omarchy manual.

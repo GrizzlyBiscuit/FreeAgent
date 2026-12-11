@@ -1,0 +1,23 @@
+name: breadboard_diagram_from_photos
+title: Breadboard diagram from photos
+description: Build and verify a breadboard wiring diagram from the user's photos, with a pin table and a regression check on every revision.
+category: Home
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:47395457-5cd5-4925-884d-0ebf64f11cfa
+  - message:87208f38-d1c3-4a6c-9c6e-9efd2b4b74c6
+  - assistant-msg-0701a182
+  - assistant-msg-66f6b597
+  - assistant-msg-f0b969f1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No diagram revision in the window reintroduces a defect the user already corrected, and every diagram reported as verified passes a rendered-image check against the source photo first.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-16 the Buddy breadboard diagram failed the same ways across versions v3 to v4 in one day. The rails were drawn starting at row 1 although they physically start at row 3, corrected once (message:47395457-5cd5-4925-884d-0ebf64f11cfa) and then recurred in v4 (message:87208f38-d1c3-4a6c-9c6e-9efd2b4b74c6), with a ground wire landing on a nonexistent row 2 rail hole. The assistant claimed the DevKit checked out exactly from the photo (assistant-msg-0701a182) while misreading the top-left pin as 5V instead of GND and missing the second 3V3, shifting every GPIO one row. A stale arrival badge was removed and then resurrected by a later regeneration. Skill search found no skill covering hardware diagrams from photos, and the standing memory principle alone did not prevent the recurrences, so a method is needed: a pin table transcribed before drawing, a rendered-image check before any verified claim, and a regression list re-checked on every regeneration. Rejected: the 120 bare tool failures carry no error detail and no mechanism, the deterministic candidates are prompt and policy kind and out of scope for this loop, the recomp-feed batching was already asserted as applied in chat and the existing webhook skill already requires a wait between parts, and the avatar fallback lesson is already recorded in the alignment synthesis. Only one proposal is made for this finding.'
+  review_after: 2026-12-01T05:08:10.105417+00:00
+  reviewed_at: 2026-11-17T05:08:10.105417+00:00
+  run_id: sirun_871b67aa581b44568f1a97b24d0f5656

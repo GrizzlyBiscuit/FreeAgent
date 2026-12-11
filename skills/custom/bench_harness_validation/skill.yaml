@@ -1,0 +1,19 @@
+name: bench_harness_validation
+title: Validate the bench harness before trusting the scores
+description: Validate a benchmark harness with a pilot run, known answers, and hand-checked expected values before trusting any model ranking.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - model-ranking-speed-and-smarts
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no published bench ranking rests on an unpiloted harness, and no full-matrix re-run is caused by a flag, grader, or parser defect that the pilot would have caught.
+    window_days: 14
+  rationale: 'On 2026-11-25 three successive bench defects were all in the harness, not the models: a reasoning flag the model ignores as a hint, a grader that hard coded the expected function name and scored correct code 0 of 3, and a math parser that read numbers from the question restatement plus a wrong expected value. Each defect invalidated a full multi-model run and forced a re-run of all models, and the math column stayed provisional in the ranking report (artifact model-ranking-speed-and-smarts). No existing skill covers this: tdd covers test-first code work, and verify_directive_mechanics covers directive links in general but not harness validation, and it is inside its measurement window until 2026-12-04 so it is not touched here. The new skill teaches the pilot-first method: prove each flag changes behavior, calibrate the grader on known answers, hand-check expected values and the parser, pilot one model before the matrix, and report scores with their harness state.'
+  needs_review: false
+  review_after: 2026-12-10T09:31:53.484806+00:00
+  reviewed_at: 2026-11-26T09:31:53.484806+00:00
+  run_id: sirun_8faad32a5bf54c1ab63619200aaa488b

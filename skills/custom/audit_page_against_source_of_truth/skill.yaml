@@ -1,0 +1,20 @@
+name: audit_page_against_source_of_truth
+title: Audit a page against its source of truth
+description: Audit a site page by diffing every claim on it against its live source before calling the page a pass.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - deployment13671417
+  - tracker200
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no site audit reported as a pass covers a page that disagrees with its live source, and every audit names the live source it diffed.
+    window_days: 14
+  needs_review: false
+  rationale: Dec 3 evidence shows site audits were visual passes. The open-items page showed 176 open against 147 live in the tracker, and the RSI build had zero tracker presence because no audit diffed site against tracker, yielding 74 findings and fix deployment 13671417. verify_rendered_affordances covers rendered controls only, so the source of truth diff is a distinct reusable method. Consolidation was reviewed by reading all 12 active learned skills, each covering a distinct trigger and method, so no merge is justified.
+  review_after: 2026-12-18T02:20:17.664874+00:00
+  reviewed_at: 2026-12-04T02:20:17.664874+00:00
+  run_id: sirun_f62192f15cf347cfbe488b832cf07801

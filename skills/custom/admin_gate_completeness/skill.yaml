@@ -1,0 +1,20 @@
+name: admin_gate_completeness
+title: Gate admin pages completely
+description: Gate an admin page server side and hide every entry point, verified as a logged-out visitor.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:2578ff27-1a63-4767-8083-4a322ebedf2c
+  - skill_inventory:admin_gate_completeness@1b23e9fb54e6a1d85ec8f1f9003c66b13e52d9704110d4edc60d7374f5b0d8e4
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No admin-gated page in the window is found visible to an anonymous visitor through any entry point, and every gated page in the window is verified with an anonymous 404 on the destination and no tab or link and no orphaned card text or empty card box on the homepage and reports page.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-01 the front-door worker stripped the Roadmaps and Lab anchors for anonymous visitors, unwrapping left loose text and the cards lost their box, and the user chose to drop both cards entirely for anonymous visitors (message:2578ff27-1a63-4767-8083-4a322ebedf2c). The existing admin_gate_completeness skill checks for no tab or link, which this leak passes, but it never says to remove the whole card or to check for orphaned text. This update adds exactly that rule and check. Consolidation was reviewed by reading the verify, bench, model-fit, dead-end, admin-gate and deploy skills; they cover distinct triggers and methods, so no merge is proposed.
+  review_after: 2026-12-16T05:10:46.370400+00:00
+  reviewed_at: 2026-12-02T05:10:46.370400+00:00
+  run_id: sirun_37763910736044c3a9639d2f8bba7ea6

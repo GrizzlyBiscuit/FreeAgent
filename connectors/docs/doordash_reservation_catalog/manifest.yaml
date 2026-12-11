@@ -1,0 +1,45 @@
+version: 1
+gating:
+  allowed_countries: [US, PR, CA]
+metadata:
+  visible_in_settings: true
+auth: none
+connector: doordash_reservation_catalog
+cli:
+  binary: doordash-reservation-catalog
+  skill: doordash_reservation_catalog
+display_name: DoorDash Reservations
+description: Find DoorDash restaurants that take reservations
+icon: doordash
+actions:
+  read:
+    default: allow
+    label: Read permissions
+    methods:
+      restaurant.lookup:
+        label: Search restaurants
+        approval_phrase: search restaurants on DoorDash Reservations
+commands:
+  lookup: restaurant.lookup
+cli_subcommands:
+  - lookup
+consent_screen:
+  bullets:
+    - icon: data_types
+      title: "Level up with DoorDash Reservations"
+      text: "Muse will search DoorDash restaurants that take reservations by name, address or area."
+    - icon: info
+      title: "You choose what Muse can do"
+      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
+    - icon: caution
+      title: "Keep an eye on things"
+      text: "Muse may take unexpected actions. Monitor it carefully."
+  callout_title: "Non-confidential connector"
+  footer_paragraphs:
+    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
+      variants:
+        confidential_vm:
+          text: "DoorDash Reservations works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
+          placement: callout
+        european_region:
+          omit: true

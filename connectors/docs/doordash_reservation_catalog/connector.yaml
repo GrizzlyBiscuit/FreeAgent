@@ -1,0 +1,10 @@
+id: doordash_reservation_catalog
+title: "DoorDash Reservations"
+description: "Find DoorDash restaurants that take reservations, no DoorDash account needed. To check availability and book, connect your DoorDash account."
+include_in_prompt: false
+non_confidential: true
+availability:
+  gk: hatch_doordash_reservations_enabled
+  # A confidential VM asks for the user's consent before the first command
+  # (CVM_CONSENT_CONNECTORS in hatch-tool-sdk); an ordinary VM needs none.
+  confidential_vm: true

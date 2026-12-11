@@ -1,0 +1,24 @@
+name: copy_paste_ready_commands
+title: Give copy-paste-ready commands
+description: Give the user shell commands they can paste verbatim, with real values filled in and no placeholder that breaks the shell.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-87dc20e4
+  - message:assistant-msg-dd1fe60f
+  - message:e0ced9cd-1958-4d08-b826-c8d088b7530b
+  - message:assistant-msg-aba69b81
+  - message:158e1076
+  - message:9e720f0d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No command given to the user in the window contains a placeholder that is also shell syntax, and every command the user is asked to paste runs verbatim without a syntax error caused by a placeholder, and no correction repeats a placeholder after a paste error.
+    window_days: 14
+  rationale: 'On 2026-11-30 the assistant gave commands with a literal placeholder for the key, the user pasted them verbatim, and bash failed on the angle bracket. The assistant repeated the same placeholder in the correction, the user asked for the actual commands instead of assuming a manual swap, and a later paste with the key wrapped in angle brackets failed the same way. Skill search found no skill covering commands given to the user, and verify_directive_mechanics covers exact input shape for directives to another agent, not commands the user pastes. Consolidation across the 11 active learned skills found no merge warranted: the verify-before-claiming skills cover distinct scopes, and merging them would trade specific checks for a vaguer general rule. The stacking, log-pull, and dead-air repeats from Nov 30 are already recorded in AGENTS.md and MEMORY.md, and the skills that cover them (verify_directive_mechanics, prove_a_dead_end) are inside their measurement windows, so no second change is proposed for those findings.'
+  needs_review: false
+  review_after: 2026-12-15T00:17:05.614997+00:00
+  reviewed_at: 2026-12-01T00:17:05.614997+00:00
+  run_id: sirun_803e0c8fbc5745f1a2b68c3452d29599

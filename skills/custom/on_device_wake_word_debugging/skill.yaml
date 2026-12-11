@@ -1,0 +1,26 @@
+name: on_device_wake_word_debugging
+title: On-device wake word debugging
+description: Debug a microphone and wake-word model on a small device, from training provenance and input scaling to hardware swaps and audible output.
+category: Home
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-a0fa0d7b
+  - assistant-msg-33aab354
+  - assistant-msg-9274ded4
+  - assistant-msg-ae29fdf8
+  - assistant-msg-0c79d900
+  - assistant-msg-b7f90ee3
+  - assistant-msg-66656719
+  - assistant-msg-70caa792
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No wake-word debugging session in the window retrains on clips from a different microphone, repeats an identical diagnostic more than twice, or reports audible sound from a trigger firing alone.
+    window_days: 14
+  rationale: In the 2026-11-17 Buddy session the wake-word model scored 0.0000 on device audio because its training clips came from a different microphone, a raw int16 input scored 0.996 on any input until divided by 32768, an all-zero microphone test was repeated identically three times before a spare microphone proved the original dead, and the wake word churned between three names while the decision record already named the final one. Skill search found no skill covering on-device wake-word or microphone debugging, and the nearest skills cover sending voice notes and transcribing recordings. The photo misreads in the same session are not proposed here because the breadboard skill published 2026-11-17 already covers photo misreads and sits inside its measurement window until 2026-12-01. The 120 bare tool failures carry no error detail and the deterministic suppression and recurring-failure counts carry no mechanism, so no proposal follows from them.
+  needs_review: false
+  review_after: 2026-12-02T00:25:43.697600+00:00
+  reviewed_at: 2026-11-18T00:25:43.697600+00:00
+  run_id: sirun_593859578f994838be69bad7c8ca99cd

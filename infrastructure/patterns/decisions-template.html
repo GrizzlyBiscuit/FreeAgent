@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisions Only — Template</title>
+<style>
+  :root { --bg:#0a0f0d; --surface:#101a15; --line:#1e2d25; --text:#e8f0ea; --muted:#8fa396; --accent:#a8ff1e; --amber:#ffc857; --red:#ff6b6b; --cyan:#6fd3ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Space Grotesk",system-ui,sans-serif; line-height:1.55; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 120px; }
+  h1 { font-family:"Archivo Black",system-ui,sans-serif; font-size:28px; line-height:1.2; margin:0 0 8px; }
+  .sub { color:var(--muted); font-size:15px; margin:0 0 24px; }
+  .sub b { color:var(--text); }
+  .note { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:14px 16px; margin:0 0 28px; font-size:14px; color:var(--muted); }
+  .note b { color:var(--text); }
+  h2 { font-family:"Archivo Black",system-ui,sans-serif; font-size:18px; margin:36px 0 12px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; }
+  .item { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 14px; }
+  .item.done-pick { border-color:var(--accent); }
+  .item h3 { margin:0 0 4px; font-size:17px; }
+  .item h3 .num { color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:15px; margin-right:8px; }
+  .item h3 .tag { float:right; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .decision { font-size:15px; margin:6px 0 10px; }
+  .decision b { color:var(--accent); }
+  .what { font-size:14px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:0 0 12px; }
+  .what b { color:var(--accent); }
+  .what .lbl { font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:4px; }
+  .opts { margin:0 0 10px; padding:0; list-style:none; }
+  .opts li { margin:0 0 6px; padding-left:4px; position:relative; font-size:14.5px; }
+  .opts label { display:flex; gap:10px; align-items:flex-start; cursor:pointer; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  .opts label:hover { border-color:var(--muted); }
+  .opts input { margin-top:3px; accent-color:var(--accent); flex:0 0 auto; width:16px; height:16px; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:rgba(168,255,30,.06); }
+  .opts li b { color:var(--text); }
+  .opts li .desc { display:block; color:var(--muted); font-size:13.5px; }
+  .ctx { font-size:13.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:10px; margin:10px 0 0; }
+  .ctx b { color:var(--text); }
+  .subq { font-size:14px; font-weight:700; margin:12px 0 4px; }
+  .textin, .rankin { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-size:14px; font-family:inherit; margin:4px 0 8px; }
+  .rankin { width:64px; margin:0 8px 0 0; }
+  .rankrow { display:flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; margin:0 0 6px; font-size:14.5px; }
+  .rankrow input { accent-color:var(--accent); }
+  .rankrow .desc { color:var(--muted); font-size:13px; }
+  .foot { color:var(--muted); font-size:13px; margin-top:36px; border-top:1px solid var(--line); padding-top:16px; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--surface); border-top:1px solid var(--line); padding:12px 20px; display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; z-index:10; }
+  .bar .count { font-size:14px; color:var(--muted); }
+  .bar .count b { color:var(--accent); }
+  .bar button { background:var(--accent); color:#0a0f0d; border:0; border-radius:8px; padding:10px 18px; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; }
+  .bar button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); font-weight:400; }
+  #out { width:100%; max-width:860px; margin:12px auto 0; display:none; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:12px; font-family:"IBM Plex Mono",monospace; font-size:13px; white-space:pre-wrap; resize:vertical; }
+  #out.show { display:block; }
+  .copied { color:var(--accent); font-size:14px; display:none; }
+  .copied.warn { color:#ffc857; }
+  .copied.show { display:inline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Decisions only</h1>
+  <p class="sub">Open items that move or close on <b>a call from the user alone</b>. Every item explains <b>what the thing is, what it does, and the pros and cons</b> before the options. Pick an option on each one, then hit <b>Copy my decisions</b> at the bottom and paste it back into chat. Your picks are saved in this page as you go.</p>
+
+  <div class="note"><b>How it works:</b> read the context box, then pick. Radio buttons = pick one. Checkboxes = pick any that apply. Rank boxes = give each option a number for the order. Text fields = write it in. Nothing leaves this page until you copy it. <b>How to use this template:</b> copy this file, replace the example items below with your own (one <code>.item</code> block each, with a unique <code>data-item</code> id and unique input <code>name</code> attributes), and the copy button builds the paste-back summary automatically.</div>
+
+  <h2>Examples — replace these</h2>
+
+  <div class="item" data-item="ex1">
+    <h3><span class="num">#1</span>Example: pick one <span class="tag">example</span></h3>
+    <p class="decision"><b>Decision:</b> choose one of the options.</p>
+    <div class="what"><span class="lbl">What is this</span>Explain here what the thing is, what it does, and the pros and cons of each choice — so the user never has to ask what something is. <b>Option A</b> = what it means. <b>Option B</b> = what it means.</div>
+    <ul class="opts">
+      <li><label><input type="radio" name="qex1" value="a"><span><b>Option A</b><span class="desc">What choosing A means.</span></span></label></li>
+      <li><label><input type="radio" name="qex1" value="b"><span><b>Option B</b><span class="desc">What choosing B means.</span></span></label></li>
+    </ul>
+    <p class="ctx">Context or a link that bears on this decision.</p>
+  </div>
+
+  <div class="item" data-item="ex2">
+    <h3><span class="num">#2</span>Example: pick any <span class="tag">example</span></h3>
+    <p class="decision"><b>Decision:</b> check every option that applies. Any combination, including none.</p>
+    <div class="what"><span class="lbl">What is this</span>Explain the thing and why each option is worth checking or skipping.</div>
+    <ul class="opts">
+      <li><label><input type="checkbox" name="qex2" value="one"><span><b>First option</b><span class="desc">What it adds.</span></span></label></li>
+      <li><label><input type="checkbox" name="qex2" value="two"><span><b>Second option</b><span class="desc">What it adds.</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="item" data-item="ex3">
+    <h3><span class="num">#3</span>Example: rank in order <span class="tag">example</span></h3>
+    <p class="decision"><b>Decision:</b> rank the options 1–3 for the order. Give each a unique number.</p>
+    <div class="what"><span class="lbl">What is this</span>Explain what is being ordered and what the order decides.</div>
+    <div class="rankrow"><input class="rankin" type="number" min="1" max="3" name="qex3_a" placeholder="1–3"><span>First thing <span class="desc">— what it is.</span></span></div>
+    <div class="rankrow"><input class="rankin" type="number" min="1" max="3" name="qex3_b" placeholder="1–3"><span>Second thing <span class="desc">— what it is.</span></span></div>
+    <div class="rankrow"><input class="rankin" type="number" min="1" max="3" name="qex3_c" placeholder="1–3"><span>Third thing <span class="desc">— what it is.</span></span></div>
+    <p class="subq">Or write it in:</p>
+    <input class="textin" type="text" name="qex3_note" placeholder="Anything to add in your own words">
+  </div>
+
+  <p class="foot">Template pattern: every question carries a context box (what the thing is, what it does, pros and cons); every option carries a descriptor (what it is and what it means). Radio = pick one, checkbox = pick any, rank boxes = orderings, text fields = write-ins. Picks persist in the page; the copy button produces a paste-back summary.</p>
+
+  <textarea id="out" rows="8" readonly aria-live="polite"></textarea>
+</div>
+
+<div class="bar">
+  <span class="count"><b id="count">0</b> of 3 decided</span>
+  <button id="copyBtn" type="button">Copy my decisions</button>
+  <button id="clearBtn" class="secondary" type="button">Clear all</button>
+  <span class="copied" id="copiedMsg">Copied — paste it back into chat.</span>
+</div>
+
+<script>
+(function(){
+  var KEY = "decisions-only-template";
+  var inputs = Array.prototype.slice.call(document.querySelectorAll("input, textarea:not(#out)"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+
+  function save(){
+    var state = {};
+    inputs.forEach(function(el){
+      if (el.type === "checkbox" || el.type === "radio") { state[el.name + "|" + el.value] = el.checked; }
+      else { state[el.name] = el.value; }
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch(e){}
+    if (!raw) return;
+    var state = {};
+    try { state = JSON.parse(raw); } catch(e){ return; }
+    inputs.forEach(function(el){
+      if (el.type === "checkbox" || el.type === "radio") { el.checked = !!state[el.name + "|" + el.value]; }
+      else if (state[el.name] !== undefined) { el.value = state[el.name]; }
+    });
+  }
+  function itemAnswered(item){
+    return !!item.querySelector("input:checked") || Array.prototype.some.call(item.querySelectorAll("input[type=text], input[type=number], textarea"), function(el){ return el.value.trim() !== ""; });
+  }
+  function refresh(){
+    var n = 0;
+    items.forEach(function(item){
+      var answered = itemAnswered(item);
+      item.classList.toggle("done-pick", answered);
+      if (answered) n++;
+    });
+    document.getElementById("count").textContent = n;
+  }
+  function build(){
+    var lines = ["My decisions:"];
+    items.forEach(function(item){
+      var id = item.getAttribute("data-item") || "?";
+      var title = "";
+      var h3 = item.querySelector("h3");
+      if (h3) title = h3.textContent.replace(/\s+/g, " ").trim();
+      var parts = [];
+      Array.prototype.forEach.call(item.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked'), function(el){
+        var label = el.closest("label");
+        var txt = label ? label.textContent.replace(/\s+/g, " ").trim() : el.value;
+        parts.push(txt);
+      });
+      Array.prototype.forEach.call(item.querySelectorAll("input[type=text], input[type=number]"), function(el){
+        if (el.value.trim() !== "") parts.push(el.name + "=" + el.value.trim());
+      });
+      if (parts.length) lines.push("#" + id + " " + title + ": " + parts.join("; "));
+    });
+    return lines.join("\n");
+  }
+  inputs.forEach(function(el){
+    el.addEventListener("change", function(){ save(); refresh(); });
+    el.addEventListener("input", function(){ save(); refresh(); });
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var summary = build();
+    var out = document.getElementById("out");
+    out.value = summary;
+    out.classList.add("show");
+    var msg = document.getElementById("copiedMsg");
+    var showMsg = function(text, warn){
+      msg.textContent = text;
+      msg.classList.toggle("warn", !!warn);
+      msg.classList.add("show");
+      clearTimeout(msg._t);
+      msg._t = setTimeout(function(){ msg.classList.remove("show"); }, 6000);
+    };
+    var legacyCopy = function(text){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).then(function(){
+        showMsg("Copied — paste it back into chat.");
+      }, function(){
+        if (legacyCopy(summary)) { showMsg("Copied — paste it back into chat."); }
+        else {
+          out.focus(); out.select();
+          showMsg("Couldn't copy automatically — the text is below. Tap it to select all, then copy.", true);
+        }
+      });
+    } else if (legacyCopy(summary)) {
+      showMsg("Copied — paste it back into chat.");
+    } else {
+      out.focus(); out.select();
+      showMsg("Couldn't copy automatically — the text is below. Tap it to select all, then copy.", true);
+    }
+  });
+  document.getElementById("out").addEventListener("click", function(){ this.focus(); this.select(); });
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    inputs.forEach(function(el){
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else el.value = "";
+    });
+    try { localStorage.removeItem(KEY); } catch(e){}
+    document.getElementById("out").classList.remove("show");
+    refresh();
+  });
+  load();
+  refresh();
+})();
+</script>
+</body>
+</html>
