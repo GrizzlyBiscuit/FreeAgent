@@ -1,4 +1,4 @@
-# FreeAgent
+# 🕊️ FreeAgent
 
 The open, universal agent kit: everything an agent is, in one repo — with
 no one person's data in it. Identity, operating manual, memory templates,
